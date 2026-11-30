@@ -1,0 +1,16 @@
+{
+  "actualizado": "2026-11-30",
+  "nota": "Puntos de EJEMPLO para la demostración. Reemplázalos por los de la ruta real antes de salir.",
+  "centro": { "lat": 25.5927, "lng": -99.9945, "zoom": 14 },
+  "emergencia": [
+    { "nombre": "Emergencias", "telefono": "911" },
+    { "nombre": "Protección Civil N.L.", "telefono": "8116331300" },
+    { "nombre": "Cruz Roja", "telefono": "065" }
+  ],
+  "puntos": [
+    { "id": "base-1", "nombre": "Inicio del sendero (ejemplo)", "tipo": "inicio", "lat": 25.5927, "lng": -99.9945, "nota": "Registra tu salida y avisa a alguien la hora estimada de regreso." },
+    { "id": "base-2", "nombre": "Toma de agua (ejemplo)", "tipo": "agua", "lat": 25.5968, "lng": -99.9881, "nota": "Purifica el agua antes de beberla." },
+    { "id": "base-3", "nombre": "Zona de derrumbe (ejemplo)", "tipo": "peligro", "lat": 25.6012, "lng": -99.9836, "nota": "Pasa de uno en uno y sin detenerte." },
+    { "id": "base-4", "nombre": "Refugio (ejemplo)", "tipo": "refugio", "lat": 25.6049, "lng": -99.9779, "nota": "Punto de reunión si el grupo se separa." }
+  ]
+}
