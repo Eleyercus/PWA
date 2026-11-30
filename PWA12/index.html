@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ruta Segura</title>
+  <meta name="description" content="Senderismo sin señal: puntos de interés con foto y GPS, mapa offline y bitácora sincronizable." />
+  <meta name="theme-color" content="#1f5f4a" />
+
+  <!-- Instalabilidad -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <img src="icons/icon-192.png" alt="" width="34" height="34" />
+      <div>
+        <h1>Ruta Segura</h1>
+        <small>Senderismo sin señal</small>
+      </div>
+    </div>
+    <div class="barra-der">
+      <button id="btn-instalar" class="btn btn-chico" hidden>Instalar</button>
+      <span id="estado-red" class="estado" role="status">…</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= MAPA ================= -->
+    <section id="vista-mapa" class="vista activa" aria-label="Mapa">
+      <div id="mapa"></div>
+      <div class="mapa-acciones">
+        <button id="btn-ubicarme" class="btn-flotante" title="Centrar en mi ubicación">◎</button>
+        <button id="btn-sos" class="btn-flotante sos" title="Emergencia">SOS</button>
+      </div>
+      <div class="mapa-panel">
+        <button id="btn-guardar-zona" class="btn">⬇ Guardar esta zona para usarla sin red</button>
+        <small id="info-mapa">Teselas guardadas: 0</small>
+      </div>
+    </section>
+
+    <!-- ================= NUEVO PUNTO ================= -->
+    <section id="vista-nuevo" class="vista" aria-label="Nuevo punto de interés">
+      <form id="form-punto" class="tarjeta" novalidate>
+        <h2>Nuevo punto de interés</h2>
+
+        <div class="campo">
+          <span class="etiqueta">1. Foto</span>
+          <label class="foto-caja" for="input-foto">
+            <img id="foto-preview" alt="Vista previa de la foto" hidden />
+            <span id="foto-texto">📷 Tomar foto</span>
+          </label>
+          <!-- capture="environment" abre la cámara trasera en el teléfono -->
+          <input id="input-foto" type="file" accept="image/*" capture="environment" hidden />
+        </div>
+
+        <div class="campo">
+          <span class="etiqueta">2. Ubicación GPS</span>
+          <div class="gps-caja">
+            <div id="gps-texto">Sin ubicación todavía.</div>
+            <button type="button" id="btn-gps" class="btn btn-sec">📡 Obtener ubicación</button>
+          </div>
+        </div>
+
+        <label class="campo">
+          <span class="etiqueta">3. Nombre</span>
+          <input id="input-nombre" type="text" maxlength="60" placeholder="Ej. Mirador de la cascada" required />
+        </label>
+
+        <label class="campo">
+          <span class="etiqueta">Tipo</span>
+          <select id="input-tipo"></select>
+        </label>
+
+        <label class="campo">
+          <span class="etiqueta">Nota (opcional)</span>
+          <textarea id="input-nota" rows="3" maxlength="300" placeholder="Estado del camino, tiempo desde el inicio…"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-grande">Guardar en la bitácora</button>
+        <p class="ayuda">Se guarda en el teléfono aunque no haya señal. Se sincroniza cuando vuelva la red.</p>
+      </form>
+    </section>
+
+    <!-- ================= BITÁCORA ================= -->
+    <section id="vista-bitacora" class="vista" aria-label="Bitácora">
+      <div class="tarjeta resumen">
+        <div><b id="total-registros">0</b><small>registros</small></div>
+        <div><b id="total-pendientes">0</b><small>pendientes</small></div>
+        <div class="resumen-botones">
+          <button id="btn-sincronizar" class="btn">⟳ Sincronizar</button>
+          <button id="btn-exportar" class="btn btn-sec">Exportar JSON</button>
+          <label class="btn btn-sec" for="input-importar">Importar JSON</label>
+          <input id="input-importar" type="file" accept="application/json,.json" hidden />
+        </div>
+        <small id="info-sync" class="info-sync"></small>
+      </div>
+      <ul id="lista-bitacora" class="lista"></ul>
+      <p id="lista-vacia" class="vacio">Aún no hay puntos. Ve a <b>Nuevo</b> para registrar el primero.</p>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Secciones">
+    <button data-vista="vista-mapa" class="activa">🗺️<span>Mapa</span></button>
+    <button data-vista="vista-nuevo">➕<span>Nuevo</span></button>
+    <button data-vista="vista-bitacora">📒<span>Bitácora <em id="badge-pendientes" hidden>0</em></span></button>
+  </nav>
+
+  <!-- Emergencia -->
+  <dialog id="dialogo-sos">
+    <h2>Emergencia</h2>
+    <p id="sos-ubicacion">Ubicación: obteniendo…</p>
+    <button id="btn-compartir-ubicacion" class="btn btn-grande">Compartir mi ubicación</button>
+    <ul id="sos-telefonos" class="telefonos"></ul>
+    <form method="dialog"><button class="btn btn-sec">Cerrar</button></form>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="alert" hidden></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/mapa.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
